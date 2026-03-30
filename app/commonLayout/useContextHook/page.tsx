@@ -3,7 +3,12 @@ import React, { useContext } from "react";
 import { ThemeContext } from "./createContext";
 
 const ContextHook = () => {
-  const {color } = useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+  if (!context) {
+    return <p>Theme Context not found</p>;
+  }
+  const { color } = context;
+
 
   const newColor="#222222";
 

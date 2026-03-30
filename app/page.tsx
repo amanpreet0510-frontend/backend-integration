@@ -12,28 +12,51 @@ import ContextHook from "./commonLayout/useContextHook/page";
 import ThemeProvider from "./ThemeProvider";
 import CommonLayout from "./commonLayout/layout";
 import Dashboard from "./Dashboard/page";
-import AuthProvider from "@/Context/AuthContext";
+import TrackCount from "./useRefHook/TrackCount";
+import { AuthProvider } from "@/Context/AuthContext";
+import StorePreviousValue from "@/app/useRefHook/StorePreviousValue"
+import UseMemoHook from "./useMemoHook/page";
+import HeavyComputation from "./useMemoHook/file";
+import MemoizeFunction from "./useCallback/ParentComponent";
+import UseLayoutEffect from "./useLayoutEffect/page";
+import DomExample from "./useLayoutEffect/DomExample";
+import UiFlickerEx from "./useLayoutEffect/UiFlickerEx";
+import Pagination from "./pagination/page";
+import AxiosFetch from "./pagination/axiosFetch";
+import Todo from "./TodoApp/page";
+
 
 export default function Home() {
   return (
     <>
-      <ThemeProvider>
-        {/* <Users/> */}
-        <UseHook />
-        <UseActionStateHook />
-        <UseOptimisticHook />
-        <ReducerHook />
-        <FormReducerHook />
-        <FocusInput />
-        <UseRefHook />
-        <Timer />
-        <CommonLayout>
+      <AuthProvider>
+        <ThemeProvider>
+          {/* <Users/> */}
+          {/* <UiFlickerEx/>
+          <UseLayoutEffect/>
+          <DomExample/>
+          <UseHook />
+          <UseActionStateHook />
+          <UseOptimisticHook />
+          <ReducerHook />
+          <FormReducerHook />
+          <FocusInput />
+          <Timer />
+          <CommonLayout>
           <ContextHook />
           </CommonLayout>
-          <AuthProvider>
-            <Dashboard/>
-          </AuthProvider>
-      </ThemeProvider>
+          <Dashboard />
+          <TrackCount />
+          <StorePreviousValue />
+          <UseRefHook />
+          <UseMemoHook />
+          <HeavyComputation />
+          <MemoizeFunction/> */}
+          <Pagination/>
+          {/* <AxiosFetch/> */}
+          <Todo/>
+        </ThemeProvider>
+      </AuthProvider>
     </>
   );
 }

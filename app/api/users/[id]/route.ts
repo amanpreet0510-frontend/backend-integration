@@ -5,9 +5,9 @@ const URL =
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-    const id = params.id;
+    const {id} = await params;
   try {
    
     console.log('id', id)
@@ -23,9 +23,9 @@ export async function DELETE(
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params:Promise< { id: string }> },
 ) {
-    const id = params.id;
+    const {id} = await params;
   try {
     const body=await req.json();
     const res = await fetch(URL, {

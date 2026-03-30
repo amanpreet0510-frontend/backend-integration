@@ -3,7 +3,9 @@ import React, { useContext } from 'react';
 import { ThemeContext } from "./useContextHook/createContext";
 
 const Navbar = () => {
-    const { color } = useContext(ThemeContext);
+    const context = useContext(ThemeContext);
+    const color = context ? context.color : '#fff';
+
     
   return (
     <p style={{ backgroundColor: color }}>navbar</p>

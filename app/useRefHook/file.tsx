@@ -1,28 +1,34 @@
-"use client";
-import React,{useState,useEffect,useRef} from "react"; 
-
-
-const UseRefHook = () => {
-
-const[count,setCount]=useState(0)   
-const storeValue=useRef(0);
+'use client';
+import React, { useState, useRef, useEffect } from 'react'
 
 
 
-useEffect(() => {
-    storeValue.current=count;
-}, [count])
+const File = () => {
+
+  const [name, setName] = useState("abc");
+  const RefName = useRef('');
+
+
+  useEffect(() => {
+    RefName.current = name;
+  }, [name])
 
 
   return (
     <>
-    <div style={{padding:"55px",}}>
-        <h1 style={{fontSize:"20px"}}>Storing Previous Value</h1>
-<p>value{count}</p>
-<p>previousValue{storeValue.current}</p>
-<button onClick={((e)=>{setCount(count+1)})} >+</button></div>
+      <div className='ps-20'>
+        <p>Storing Prevous name</p>
+        <h1>{name}</h1>
+        <h2>{RefName.current}</h2>
+        <button onClick={() => setName('aman')}>+</button>
+        <button onClick={() => setName('niku')}>+</button>
+
+      </div>
     </>
   )
 }
 
-export default UseRefHook
+export default File;
+
+
+
