@@ -11,21 +11,23 @@ const Todo = () => {
     //AddTask
 
     const addTask = (() => {
-        const newTodo = {id:Date.now(), text: input, completed: false }
+        const newTodo = { id: Date.now(), text: input, completed: false }
         setTodos([...todos, newTodo])
         setInput('');
     })
 
     //Edit task
-    // const updateTask = (() => {
-    //     const updatedTodo = (todos.map((id) => {
-    //         if (todos.id === id) {
-    //             setTodos([...todos, text: editText])
-    //             return todos;
-    //         }))
-    //     setEditText(null);
-    //     setInput('')
-    // })
+    const updateTask = ((idUpdate) => {
+        const updatedTodo = (todos.map((item) => {
+            if (todos.id === idUpdate) {
+                return { ...todos, text: editText }
+            }
+            return item;
+        }))
+        setTodos(updatedTodo)
+        setEditText('');
+        setEditId(null)
+    })
 
 
     //Delete task
@@ -40,12 +42,34 @@ const Todo = () => {
             <div>
                 <input value={input} onChange={(e) => setInput(e.target.value)} className='border-2' />
                 <button onClick={addTask}>Add Task</button>
-                {todos.map((item, id) =>
+                <div>
+                    {/* {todos.map((item, id) =>
                     <>
                         <p key={id}>{item.text}</p>
                         <button onClick={() => deleteTask(id)}>Delete</button>
                     </>
-                )}
+                )} */}
+                </div>
+                <div>
+                    {todos.map((item, id) =>
+                        <li key={id}>
+                            {
+                                editId === item.id ?
+                                    <div>
+                                        <input value={editText} onChange={(e) => setEditText(e.target.value)} />
+                                        <button onClick={()=>updateTask(item.id)}></button>
+                                         <button onClick={()=>delete(item.id)}></button>
+                                    </div>
+                                    :
+                                    <div>
+                                      
+                                    </div>
+                            }
+                        </li>
+
+                    )}
+                </div>
+
 
             </div>
         </>

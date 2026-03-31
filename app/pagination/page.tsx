@@ -25,7 +25,7 @@ const Pagination = () => {
   }
   }, [debounceSearch,page])
 
-  console.log('blogs', blogs)
+  
 
   useEffect(() => {
     const timer = setTimeout(() => {
